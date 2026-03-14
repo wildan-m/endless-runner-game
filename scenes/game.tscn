@@ -1,0 +1,173 @@
+[gd_scene load_steps=4 format=3 uid="uid://game_scene"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/obstacle_spawner.gd" id="2_spawner"]
+[ext_resource type="Script" path="res://scripts/ui_manager.gd" id="3_ui"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 480.0
+offset_bottom = 854.0
+color = Color(0.08, 0.1, 0.18, 1)
+
+[node name="LaneMarkers" type="Node2D" parent="."]
+
+[node name="Lane0" type="Line2D" parent="LaneMarkers"]
+points = PackedVector2Array(120, 0, 120, 854)
+default_color = Color(1, 1, 1, 0.08)
+width = 1.0
+
+[node name="Lane1" type="Line2D" parent="LaneMarkers"]
+points = PackedVector2Array(240, 0, 240, 854)
+default_color = Color(1, 1, 1, 0.08)
+width = 1.0
+
+[node name="Lane2" type="Line2D" parent="LaneMarkers"]
+points = PackedVector2Array(360, 0, 360, 854)
+default_color = Color(1, 1, 1, 0.08)
+width = 1.0
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(240, 700)
+script = ExtResource("1_player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Player"]
+
+[node name="Collider" type="CollisionShape2D" parent="Player"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(240, 760)
+
+[node name="FloorCollider" type="CollisionShape2D" parent="Floor"]
+
+[node name="ObstacleSpawner" type="Node2D" parent="."]
+script = ExtResource("2_spawner")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+script = ExtResource("3_ui")
+
+[node name="HUD" type="Control" parent="UILayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ScoreLabel" type="Label" parent="UILayer/HUD"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "Score: 0"
+
+[node name="CoinsLabel" type="Label" parent="UILayer/HUD"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 45.0
+offset_right = 200.0
+offset_bottom = 75.0
+text = "Coins: 0"
+
+[node name="LivesLabel" type="Label" parent="UILayer/HUD"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 10.0
+offset_right = 470.0
+offset_bottom = 40.0
+text = "Lives: 3"
+
+[node name="PowerUpBar" type="ProgressBar" parent="UILayer/HUD"]
+visible = false
+layout_mode = 0
+offset_left = 140.0
+offset_top = 820.0
+offset_right = 340.0
+offset_bottom = 840.0
+
+[node name="PauseButton" type="Button" parent="UILayer/HUD"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 45.0
+offset_right = 470.0
+offset_bottom = 75.0
+text = "II"
+
+[node name="MainMenuPanel" type="Control" parent="UILayer"]
+visible = false
+
+[node name="GameOverPanel" type="VBoxContainer" parent="UILayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+
+[node name="GameOverTitle" type="Label" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "Best: 0"
+horizontal_alignment = 1
+
+[node name="WatchAdButton" type="Button" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "WATCH AD FOR EXTRA LIFE"
+
+[node name="RestartButton" type="Button" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="MenuButton" type="Button" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="PausePanel" type="VBoxContainer" parent="UILayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -100.0
+offset_right = 120.0
+offset_bottom = 100.0
+
+[node name="PauseTitle" type="Label" parent="UILayer/PausePanel"]
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UILayer/PausePanel"]
+layout_mode = 2
+text = "RESUME"
+
+[node name="QuitButton" type="Button" parent="UILayer/PausePanel"]
+layout_mode = 2
+text = "QUIT TO MENU"
+
+[node name="ShopPanel" type="Control" parent="UILayer"]
+visible = false
+
+[connection signal="pressed" from="UILayer/GameOverPanel/WatchAdButton" to="UILayer" method="_on_watch_ad_button_pressed"]
+[connection signal="pressed" from="UILayer/GameOverPanel/RestartButton" to="UILayer" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UILayer/GameOverPanel/MenuButton" to="UILayer" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="UILayer/PausePanel/ResumeButton" to="UILayer" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="UILayer/PausePanel/QuitButton" to="UILayer" method="_on_main_menu_button_pressed"]

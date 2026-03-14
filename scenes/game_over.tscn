@@ -1,0 +1,97 @@
+[gd_scene load_steps=2 format=3 uid="uid://game_over"]
+
+[ext_resource type="Script" path="res://scripts/ui_manager.gd" id="1_ui"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.05, 0.12, 0.9)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+script = ExtResource("1_ui")
+
+[node name="HUD" type="Control" parent="UILayer"]
+visible = false
+
+[node name="ScoreLabel" type="Label" parent="UILayer/HUD"]
+text = "Score: 0"
+
+[node name="CoinsLabel" type="Label" parent="UILayer/HUD"]
+text = "Coins: 0"
+
+[node name="LivesLabel" type="Label" parent="UILayer/HUD"]
+text = "Lives: 0"
+
+[node name="PowerUpBar" type="ProgressBar" parent="UILayer/HUD"]
+visible = false
+
+[node name="MainMenuPanel" type="Control" parent="UILayer"]
+visible = false
+
+[node name="GameOverPanel" type="VBoxContainer" parent="UILayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -180.0
+offset_right = 150.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Spacer1" type="Control" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+
+[node name="FinalScoreLabel" type="Label" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "Best: 0"
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+
+[node name="WatchAdButton" type="Button" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "WATCH AD FOR EXTRA LIFE"
+
+[node name="RestartButton" type="Button" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="MenuButton" type="Button" parent="UILayer/GameOverPanel"]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="PausePanel" type="Control" parent="UILayer"]
+visible = false
+
+[node name="ShopPanel" type="Control" parent="UILayer"]
+visible = false
+
+[connection signal="pressed" from="UILayer/GameOverPanel/WatchAdButton" to="UILayer" method="_on_watch_ad_button_pressed"]
+[connection signal="pressed" from="UILayer/GameOverPanel/RestartButton" to="UILayer" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UILayer/GameOverPanel/MenuButton" to="UILayer" method="_on_main_menu_button_pressed"]

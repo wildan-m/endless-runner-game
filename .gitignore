@@ -1,0 +1,18 @@
+# Godot 4 gitignore
+
+# Godot-specific ignores
+.godot/
+*.import
+
+# Exported builds
+builds/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
